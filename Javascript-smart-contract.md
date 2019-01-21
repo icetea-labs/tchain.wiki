@@ -42,7 +42,7 @@ Bellow is a example:
 class Ownable {
  __deployed() {
    this.setState('owner', this.msg.sender);
-   console.log('Contract deployed by ' + this.msg.sender);
+   console.log(`Contract deployed by ${this.msg.sender} at ${this.block.timestamp}.`);
  }
  transferAll(destAddr) {
    if (this.getState('owner') !== this.msg.sender) {
@@ -70,11 +70,11 @@ The above contract could be rewritten with decorator auto-binding as following:
 ```js
 @contract class Ownable {
  on('deployed') setOwner() {
-   this.setState('owner', this.msg.sender);
-   console.log('Contract deployed by ' + this.msg.sender);
+   this.setState('owner', msg.sender);
+   console.log(`Contract deployed by ${msg.sender} at ${now}.`);
  }
  transferAll(destAddr) {
-   require(this.getState('owner') === this.msg.sender, 'Only contract owner can transfer coin');
+   require(this.getState('owner') === msg.sender, 'Only contract owner can transfer coin');
    this.transfer(destAddr, this.balance);
  }
 }
