@@ -42,7 +42,7 @@ Bellow is an example:
 ```js
 // Our contract class
 class Ownable {
- #env = this.getEnv() // tchain support private fields with #
+ #env = this.getEnv() // tchain supports private fields with #
  __deployed() {
    this.setState('owner', #env.msg.sender);
    console.log(`Contract deployed by ${#env.msg.sender} at ${#env.block.timestamp}.`);
