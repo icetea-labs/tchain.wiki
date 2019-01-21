@@ -3,7 +3,7 @@
 
 **tchain** supports smart contract written in Javascript. Each contract is executed in a NodeJS restricted environments, where it has access to limited blockchain data and a subset of Javascript & NodeJS features.
 
-Any languages that compiles into Javascript could also be used to write smart contracts. **tchain** has built-in support for TypeScript and Flow. For others like LiveScript or CoffeeScript, you have to compile into Javascript first, before deploying to tchain.
+Any languages that compile into Javascript could also be used to write smart contracts. **tchain** has built-in support for TypeScript and Flow. For others like LiveScript or CoffeeScript, you have to compile into Javascript first, before deploying to tchain.
 
 ## Create the first smart contract
 
@@ -19,7 +19,7 @@ Go ahead, deploy the above "contract" to tchain then look into your Node console
 
 ## Access blockchain from your smart contract
 
-The contract is provide a context (i.e. `this`) with the following members:
+The contract is provided with a context (i.e. `this`) with the following members:
 1. `msg`
  - `name`: the message name. Should be mapped to a function of your contract. `msg.name` is `__deployed` when contract is deployed, and `__received` when someone send our contract some coin.
  - `params`: Array of message params. Should be passed to the function to be invoked
@@ -74,9 +74,7 @@ The above contract could be rewritten with decorator auto-binding as following:
    console.log('Contract deployed by ' + this.msg.sender);
  }
  transferAll(destAddr) {
-   if (this.getState('owner') !== this.msg.sender) {
-     throw 'Only contract owner can transfer coin';
-   }
+   require(this.getState('owner') === this.msg.sender, 'Only contract owner can transfer coin');
    this.transfer(destAddr, this.balance);
  }
 }
