@@ -83,6 +83,12 @@ The above contract could be rewritten with decorator auto-binding as following:
 }
 ```
 
+> **Note 1** auto-binding mode does not automatically save instance variables to contract storage. You have to use `setState` explicitly. This is because we found that Solidity default to persist instance variables confusing for beginner.
+
+> **Note 2** do not use constructor. To run code when contract get deployed, use `on('deployed')` decorator.
+
+> **Note 3** "fallback" function is not supported. Use `on('received')` decorator instead.
+
 ## Writing smart contract in other languages
 
 **tchain** also support contracts written with **WebAssembly**. That means you could write smart contracts in C, C++, Golang, Rust and any languages supported by _LLVM_ toolchain. Documentation on how to do this will be provided later.
