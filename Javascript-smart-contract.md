@@ -1,0 +1,83 @@
+# Javascript Smart Contract - How to
+## Introduction
+
+**tchain** supports smart contract written in Javascript. Each contract is executed in a NodeJS restricted environments, where it has access to limited blockchain data and a subset of Javascript & NodeJS features.
+
+Any languages that compiles into Javascript could also be used to write smart contracts. **tchain** has built-in support for TypeScript and Flow. For others like LiveScript or CoffeeScript, you have to compile into Javascript first, before deploying to tchain.
+
+## Create the first smart contract
+
+A smart contract is just a regular Javascript. Consider the following one:
+
+```js
+console.log('hello world');
+console.log('Transaction data', this.msg);
+```
+> **Note** `console.log` is available on _testnet_ only for debug purpose. Any calls to `console` will be stripped when deploying to _mainnet_.
+
+Go ahead, deploy the above "contract" to tchain then look into your Node console. It should print "hello world" both when you deploy and send any transaction to the contract.
+
+## Access blockchain from your smart contract
+
+The contract is provide a context (i.e. `this`) with the following members:
+1. `msg`
+ - `name`: the message name. Should be mapped to a function of your contract. `msg.name` is `__deployed` when contract is deployed, and `__received` when someone send our contract some coin.
+ - `params`: Array of message params. Should be passed to the function to be invoked
+ - `sender`
+ - `value`
+ - `fee`: the amount of coin you want to tip the block producer with the expectation that your transaction might be included into the chain earlier. Default `0`.
+2. `block`
+ - `timestamp`
+3. `address`: address of the contract
+4. `balance`: balance of the contract
+5. `transfer(destAddress, value)`: transfer token from contract to other account
+6. `getState(key)`: get a state from contract storage
+7. `setState(key, value`): set a state to contract storage.
+
+> State persists between contract invocations. Variables do not.
+
+Bellow is a example:
+```js
+// Our contract class
+class Ownable {
+ __deployed() {
+   this.setState('owner', this.msg.sender);
+   console.log('Contract deployed by ' + this.msg.sender);
+ }
+ transferAll(destAddr) {
+   if (this.getState('owner') !== this.msg.sender) {
+     throw 'Only contract owner can transfer coin';
+   }
+   this.transfer(destAddr, this.balance);
+ }
+}
+
+// Bind msg call to class method
+if (typeof this.msg.name !== 'undefined') {
+  const inst = new MyContract();
+  inst[msg.name].apply(Object.assign(inst, this), msg.params);
+}
+```
+
+## Auto-binding
+
+To make it easy for people coming from Ethereum Solidity world, tchain ships with "auto-binding" mode, which provider a wrapper to contract methods, using Javascript decorator.
+
+> A version of auto-binding using source comments (like /* @contract */ instead of decorators is also under development.
+
+The above contract could be rewritten with decorator auto-binding as following:
+
+```js
+@contract class Ownable {
+ on('deployed') setOwner() {
+   this.setState('owner', this.msg.sender);
+   console.log('Contract deployed by ' + this.msg.sender);
+ }
+ transferAll(destAddr) {
+   if (this.getState('owner') !== this.msg.sender) {
+     throw 'Only contract owner can transfer coin';
+   }
+   this.transfer(destAddr, this.balance);
+ }
+}
+```
