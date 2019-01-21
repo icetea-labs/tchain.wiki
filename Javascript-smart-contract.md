@@ -64,9 +64,9 @@ if (typeof #env.msg.name !== 'undefined') {
 
 ## Auto-binding
 
-To make it easy for people coming from Ethereum Solidity world, tchain ships with "auto-binding" mode, which provider a wrapper to contract methods, using Javascript decorator.
+To make it easy for people coming from Ethereum Solidity world, tchain ships with "auto-binding" mode, with a built-in wrapper to bind transactions to contract methods, using ES.next's Javascript decorators.
 
-> A version of auto-binding using source comments (like /* @contract */ instead of decorators is also under development.
+> A version of auto-binding using source comments (like /* @contract */) instead of decorators is also under development.
 
 The above contract could be rewritten with decorator auto-binding as following:
 
