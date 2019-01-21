@@ -11,7 +11,7 @@ A smart contract is just a regular Javascript. Consider the following one:
 
 ```js
 console.log('hello world');
-console.log('Transaction data', this.msg);
+console.log('Transaction data', this.getEnv().msg);
 ```
 > **Note** `console.log` is available on _testnet_ only for debug purpose. Any calls to `console` will be stripped when deploying to _mainnet_.
 
