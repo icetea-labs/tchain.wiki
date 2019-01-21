@@ -38,7 +38,7 @@ The contract is provided with a context (i.e. `this`) with the following propert
 2. `block`: info about current block
  - `timestamp`
 
-Bellow is a example:
+Bellow is an example:
 ```js
 // Our contract class
 class Ownable {
