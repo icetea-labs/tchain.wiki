@@ -10,10 +10,8 @@ Any languages that compile into Javascript could also be used to write smart con
 A smart contract is just a regular Javascript. Consider the following one:
 
 ```js
-console.log('Transaction data', this.getEnv().msg);
-return('hello world');
+return `hello world ${msg.sender}`;
 ```
-> **Note** `console.log` is available on _testnet_ only for debug purpose. Any calls to `console` will be stripped when deploying to _mainnet_.
 
 Go ahead, deploy the above "contract" to tchain then look into your Node console. It should print "hello world" both when you deploy and send any transaction to the contract.
 
