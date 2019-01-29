@@ -13,9 +13,9 @@ A smart contract is just a regular Javascript. Consider the following one:
 return `hello world ${this.getEnv().msg.sender}`;
 ```
 
-> You have to specify _contract source mode_ to `Raw JS` when deploying the contract.
-
 Go ahead, deploy the above "contract" to tchain then try calling it.
+
+> You have to specify _contract source mode_ to `Raw JS` when deploying the contract.
 
 ## Access blockchain from your smart contract
 
