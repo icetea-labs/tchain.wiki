@@ -44,11 +44,11 @@ Bellow is an example:
 class Ownable {
  #env = this.getEnv() // tchain supports private fields syntax with #
  __on_deployed() {
-   this.setState('owner', #env.msg.sender);
-   console.log(`Contract deployed by ${#env.msg.sender} at ${#env.block.timestamp}.`);
+   this.setState('owner', this.#env.msg.sender);
+   console.log(`Contract deployed by ${this.#env.msg.sender} at ${this.#env.block.timestamp}.`);
  }
  transferAll(destAddr) {
-   if (this.getState('owner') !== #env.msg.sender) {
+   if (this.getState('owner') !== this.#env.msg.sender) {
      throw 'Only contract owner can transfer coin';
    }
    this.transfer(destAddr, this.balance);
@@ -58,7 +58,11 @@ class Ownable {
 // Bind msg call to class method
 if (typeof #env.msg.name !== 'undefined') {
   const inst = new MyContract();
-  inst[#env.msg.name].apply(Object.assign(inst, this), msg.params);
+  if (typeof inst[#env.msg.name] === 'function') {
+    inst[#env.msg.name].apply(Object.assign(inst, this), msg.params);
+  } else {
+    return Object.assign(inst, this)[#env.msg.name];
+  }
 }
 ```
 
