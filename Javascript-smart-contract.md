@@ -40,33 +40,19 @@ The contract is provided with a context (i.e. `this`) with the following propert
 
 Bellow is an example:
 ```js
-// Our contract class
-class MyContract {
- #env = this.getEnv() // tchain supports private fields syntax with #
- __on_deployed() {
-   this.setState('owner', this.#env.msg.sender);
-   console.log(`Contract deployed by ${this.#env.msg.sender} at ${this.#env.block.timestamp}.`);
- }
- transferAll(destAddr) {
-   if (this.getState('owner') !== this.#env.msg.sender) {
-     throw 'Only contract owner can transfer coin';
-   }
-   this.transfer(destAddr, this.balance);
- }
-}
+const env = this.getEnv(), msg = env.msg, block = env.block, now = block.timestamp;
+switch(msg.name) {
+  case '__on_deployed':
+    this.setState('owner', this.#env.msg.sender);
+    console.log(`Contract deployed by ${msg.sender} at ${now}.`);
+    break;
 
-// Bind msg call to class method
-if (typeof #env.msg.name !== 'undefined') {
-  let inst = new MyContract();
-  const item = inst[#env.msg.name];
-  if (item) {
-    Object.assign(inst, this);
-    if (typeof item === 'function') {
-      item.apply(inst, msg.params);
-    } else {
-      return item;
+  case 'withdraw':
+    if (this.getState('owner') !== msg.sender) {
+      throw 'Only contract owner can transfer coin';
     }
-  }
+    this.transfer(msg.sender, this.balance);
+    break;
 }
 ```
 
@@ -84,9 +70,9 @@ The above contract could be rewritten with decorator auto-binding as following:
  constructor() {
    console.log(`Contract deployed by ${msg.sender} at ${now}.`);
  }
- transferAll(destAddr) {
+ withdraw() {
    require(this.owner === msg.sender, 'Only contract owner can transfer coin');
-   this.transfer(destAddr, this.balance);
+   this.transfer(msg.sender, this.balance);
  }
 }
 ```
