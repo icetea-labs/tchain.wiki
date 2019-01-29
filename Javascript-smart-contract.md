@@ -10,8 +10,10 @@ Any languages that compile into Javascript could also be used to write smart con
 A smart contract is just a regular Javascript. Consider the following one:
 
 ```js
-return `hello world ${msg.sender}`;
+return `hello world ${this.getEnv().msg.sender}`;
 ```
+
+> You have to specify _contract source mode_ to `Raw JS` when deploying the contract.
 
 Go ahead, deploy the above "contract" to tchain then look into your Node console. It should print "hello world" both when you deploy and send any transaction to the contract.
 
@@ -54,11 +56,13 @@ switch(msg.name) {
 }
 ```
 
+> Don't forget to specify _contract source mode_ to `Raw JS` when deploying.
+
 ## Auto-binding mode (i.e. decorated class)
 
 To make it easy for people coming from Ethereum Solidity world, tchain ships with "auto-binding" mode, with a built-in wrapper to bind transactions to contract methods, using ES.next's Javascript **decorators**.
 
-> A version of auto-binding using source comments (like /* @contract */) instead of decorators is also under development.
+> You have to specify _contract source mode_ to `Decorated JS` when deploying the contract.
 
 The above contract could be rewritten with decorator auto-binding as following:
 
