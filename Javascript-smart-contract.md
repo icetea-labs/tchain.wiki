@@ -30,7 +30,7 @@ The contract is provided with a context (i.e. `this`) with the following propert
 
 `getEnv()` return an object with following properties:
 1. `msg`: info about current transaction
- - `name`: the message name. Should be mapped to a function of your contract. `msg.name` is `__deployed` when contract is deployed, and `__received` when someone send our contract some coin.
+ - `name`: the message name. Should be mapped to a function of your contract. `msg.name` is `__on_deployed` when contract is deployed, and `__on_received` when someone send our contract some coin.
  - `params`: Array of message params. Should be passed to the function to be invoked
  - `sender`
  - `value`
@@ -42,8 +42,8 @@ Bellow is an example:
 ```js
 // Our contract class
 class Ownable {
- #env = this.getEnv() // tchain supports private fields with #
- __deployed() {
+ #env = this.getEnv() // tchain supports private fields syntax with #
+ __on_deployed() {
    this.setState('owner', #env.msg.sender);
    console.log(`Contract deployed by ${#env.msg.sender} at ${#env.block.timestamp}.`);
  }
@@ -72,22 +72,20 @@ The above contract could be rewritten with decorator auto-binding as following:
 
 ```js
 @contract class Ownable {
- on('deployed') setOwner() {
-   this.setState('owner', msg.sender);
+ @state owner = msg.sender;
+ constructor() {
    console.log(`Contract deployed by ${msg.sender} at ${now}.`);
  }
  transferAll(destAddr) {
-   require(this.getState('owner') === msg.sender, 'Only contract owner can transfer coin');
+   require(this.owner === msg.sender, 'Only contract owner can transfer coin');
    this.transfer(destAddr, this.balance);
  }
 }
 ```
 
-> **Note 1** auto-binding mode does not automatically save instance variables to contract storage. You have to use `setState` explicitly. This is because we found that Solidity default to persist instance variables confusing for beginner.
+> **Note 1** auto-binding mode does not automatically save instance variables to contract storage. You have to either mark the variables with `@state` decorator, or calling `setState` explicitly.
 
-> **Note 2** do not use constructor. To run code when contract get deployed, use `on('deployed')` decorator.
-
-> **Note 3** "fallback" function is not supported. Use `on('received')` decorator instead.
+> **Note 3** "fallback" function is not supported. Use `@onReceived` decorator instead.
 
 ## Writing smart contract in other languages
 
