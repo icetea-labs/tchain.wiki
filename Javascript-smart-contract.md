@@ -30,7 +30,7 @@ The contract is provided with a context (i.e. `this`) with the following propert
 
 `getEnv()` return an object with following properties:
 1. `msg`: info about current transaction
- - `name`: the message name. Should be mapped to a function of your contract. `msg.name` is `__on_deployed` when contract is deployed, and `__on_received` when someone send our contract some coin.
+ - `name`: the message name. Should be mapped to a function of your contract. `msg.name` is `__on_deployed` when contract is deployed, and `__on_received` when someone sends some coin to the contract.
  - `params`: Array of message params. Should be passed to the function to be invoked
  - `sender`
  - `value`
