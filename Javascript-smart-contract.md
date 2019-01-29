@@ -85,7 +85,7 @@ The above contract could be rewritten with decorator auto-binding as following:
 
 > **Note 1** auto-binding mode does not automatically save instance variables to contract storage. You have to either mark the variables with `@state` decorator, or calling `setState` explicitly.
 
-> **Note 3** "fallback" function is not supported. Use `@onReceived` decorator instead.
+> **Note 2** "fallback" function is not supported. Use `@onReceived` decorator instead.
 
 ## Writing smart contract in other languages
 
