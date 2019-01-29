@@ -41,7 +41,7 @@ The contract is provided with a context (i.e. `this`) with the following propert
 Bellow is an example:
 ```js
 // Our contract class
-class Ownable {
+class MyContract {
  #env = this.getEnv() // tchain supports private fields syntax with #
  __on_deployed() {
    this.setState('owner', this.#env.msg.sender);
@@ -57,11 +57,15 @@ class Ownable {
 
 // Bind msg call to class method
 if (typeof #env.msg.name !== 'undefined') {
-  const inst = new MyContract();
-  if (typeof inst[#env.msg.name] === 'function') {
-    inst[#env.msg.name].apply(Object.assign(inst, this), msg.params);
-  } else {
-    return Object.assign(inst, this)[#env.msg.name];
+  let inst = new MyContract();
+  const item = inst[#env.msg.name];
+  if (item) {
+    Object.assign(inst, this);
+    if (typeof item === 'function') {
+      item.apply(inst, msg.params);
+    } else {
+      return item;
+    }
   }
 }
 ```
@@ -75,7 +79,7 @@ To make it easy for people coming from Ethereum Solidity world, tchain ships wit
 The above contract could be rewritten with decorator auto-binding as following:
 
 ```js
-@contract class Ownable {
+@contract class MyContract {
  @state owner = msg.sender;
  constructor() {
    console.log(`Contract deployed by ${msg.sender} at ${now}.`);
