@@ -1,9 +1,9 @@
 # Javascript Smart Contract - How to
 ## Introduction
 
-**tchain** supports smart contract written in Javascript. Each contract is executed in a NodeJS restricted environments, where it has access to limited blockchain data and a subset of Javascript & NodeJS features.
+**tchain** supports smart contract written in Javascript. Each contract is executed in a NodeJS restricted environment, where it has access to limited blockchain data and a subset of Javascript & NodeJS features.
 
-Any languages that compile into Javascript could also be used to write smart contracts. **tchain** has built-in support for TypeScript and Flow. For others like LiveScript or CoffeeScript, you have to compile into Javascript first, before deploying to tchain.
+Any languages that compile into Javascript could also be used to write smart contracts. **tchain** supports for TypeScript and Flow out of the box. For others like LiveScript or CoffeeScript, you have to compile into Javascript first, before deploying to tchain.
 
 ## Create the first smart contract
 
@@ -44,12 +44,11 @@ const env = this.getEnv(), msg = env.msg, now = env.block.timestamp;
 switch(msg.name) {
   case '__on_deployed':
     this.setState('owner', msg.sender);
-    console.log(`Contract deployed by ${msg.sender} at ${now}.`);
     break;
 
   case 'withdraw':
     if (this.getState('owner') !== msg.sender) {
-      throw 'Only contract owner can transfer coin';
+      throw 'Only contract owner can withdraw coin';
     }
     this.transfer(msg.sender, this.balance);
     break;
@@ -69,11 +68,8 @@ The above contract could be rewritten with decorator auto-binding as following:
 ```js
 @contract class MyContract {
  @state owner = msg.sender;
- constructor() {
-   console.log(`Contract deployed by ${msg.sender} at ${now}.`);
- }
  withdraw() {
-   require(this.owner === msg.sender, 'Only contract owner can transfer coin');
+   require(this.owner === msg.sender, 'Only contract owner can withdraw coin');
    this.transfer(msg.sender, this.balance);
  }
 }
