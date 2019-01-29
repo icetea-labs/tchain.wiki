@@ -15,7 +15,7 @@ return `hello world ${this.getEnv().msg.sender}`;
 
 > You have to specify _contract source mode_ to `Raw JS` when deploying the contract.
 
-Go ahead, deploy the above "contract" to tchain then look into your Node console. It should print "hello world" both when you deploy and send any transaction to the contract.
+Go ahead, deploy the above "contract" to tchain then try calling it.
 
 ## Access blockchain from your smart contract
 
