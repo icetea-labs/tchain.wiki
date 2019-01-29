@@ -40,10 +40,10 @@ The contract is provided with a context (i.e. `this`) with the following propert
 
 Bellow is an example:
 ```js
-const env = this.getEnv(), msg = env.msg, block = env.block, now = block.timestamp;
+const env = this.getEnv(), msg = env.msg, now = env.block.timestamp;
 switch(msg.name) {
   case '__on_deployed':
-    this.setState('owner', this.#env.msg.sender);
+    this.setState('owner', msg.sender);
     console.log(`Contract deployed by ${msg.sender} at ${now}.`);
     break;
 
